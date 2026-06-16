@@ -1,0 +1,274 @@
+/* ============================================================================
+   WORST KEPT SECRET (WKS) — Colors & Type
+   ----------------------------------------------------------------------------
+   The rebrand of White64 into Worst Kept Secret. High-saturation, high-
+   contrast, anchored by black/white with a 4-color primary palette that
+   refuses to recede. A pixelated 12×12 grid identity, generative gradient
+   system, three-tier numbered type pairing built on Aeonik.
+
+   Source of truth: WKS Branding Presentation.pdf (Direction 1.0)
+   ============================================================================ */
+
+/* --- Webfonts ----------------------------------------------------------- */
+/* Aeonik — the licensed brand face. Five weights supplied:
+     300 Light · 400 Regular · 500 Medium · 700 Bold · 900 Black.
+   Browsers auto-fall-back unspecified weights (e.g. 600 SemiBold) to the
+   nearest declared weight, so the three-tier type system Just Works.
+   Pretendard still handles Hangul as a stand-in for Aeonik Hangul. */
+@font-face {
+  font-family: "Aeonik";
+  src: url("fonts/Aeonik-Light.ttf") format("truetype");
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Aeonik";
+  src: url("fonts/Aeonik-Regular.ttf") format("truetype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Aeonik";
+  src: url("fonts/Aeonik-Medium.ttf") format("truetype");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Aeonik";
+  src: url("fonts/Aeonik-Bold.ttf") format("truetype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Aeonik";
+  src: url("fonts/Aeonik-Black.ttf") format("truetype");
+  font-weight: 900; font-style: normal; font-display: swap;
+}
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&display=swap");
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css");
+
+:root {
+  /* ------------------------------------------------------------------- */
+  /* COLOR — Primaries (from the PDF, hex-exact)                          */
+  /* ------------------------------------------------------------------- */
+  --wks-teal:    #00F2FF;   /* the thread that carries from White64 */
+  --wks-yellow:  #D1FA17;
+  --wks-violet:  #432CC2;
+  --wks-red:     #E71B1E;
+  --wks-black:   #000000;
+  --wks-white:   #FFFFFF;
+
+  /* ------------------------------------------------------------------- */
+  /* COLOR — Three-step gray ramp (from the PDF)                          */
+  /* ------------------------------------------------------------------- */
+  --wks-gray-1:  #454545;   /* darkest — body on white */
+  --wks-gray-2:  #7D7D7D;   /* mid — secondary text */
+  --wks-gray-3:  #DADADA;   /* lightest — dividers, soft surfaces */
+
+  /* ------------------------------------------------------------------- */
+  /* COLOR — Gradient palette                                              */
+  /* Derived from adjacent-primary transitions per the PDF. Naming runs
+     Violet → Yellow → Teal → Red → Yellow (loops).                       */
+  /* ------------------------------------------------------------------- */
+  --wks-grad-violet-yellow: linear-gradient(90deg, #432CC2 0%, #D1FA17 100%);
+  --wks-grad-yellow-teal:   linear-gradient(90deg, #D1FA17 0%, #00F2FF 100%);
+  --wks-grad-teal-red:      linear-gradient(90deg, #00F2FF 0%, #E71B1E 100%);
+  --wks-grad-red-yellow:    linear-gradient(90deg, #E71B1E 0%, #D1FA17 100%);
+  --wks-grad-violet-red:    linear-gradient(90deg, #432CC2 0%, #E71B1E 100%);
+  /* The full-spectrum WKS gradient — every primary, in order */
+  --wks-grad-full:          linear-gradient(90deg, #432CC2 0%, #E71B1E 33%, #D1FA17 66%, #00F2FF 100%);
+  /* Conic, used for the Grid Engine treatment */
+  --wks-grad-conic:         conic-gradient(from 180deg at 50% 50%, #432CC2, #E71B1E, #D1FA17, #00F2FF, #432CC2);
+
+  /* ------------------------------------------------------------------- */
+  /* COLOR — Semantic                                                     */
+  /* ------------------------------------------------------------------- */
+  --fg-1:        var(--wks-black);          /* primary text on light */
+  --fg-2:        var(--wks-gray-1);         /* body on light */
+  --fg-3:        var(--wks-gray-2);         /* secondary / captions */
+  --fg-inverse:  var(--wks-white);          /* on dark */
+  --fg-accent:   var(--wks-teal);           /* the WKS thread */
+
+  --bg-1:        var(--wks-white);
+  --bg-2:        #F4F4F4;                   /* tonal off-white */
+  --bg-inverse:  var(--wks-black);
+
+  --border-1:    var(--wks-gray-3);         /* hairline */
+  --border-2:    var(--wks-gray-2);
+  --border-strong: var(--wks-black);
+
+  --success: #1F8A5B;
+  --warn:    #E08400;
+  --error:   var(--wks-red);
+
+  /* ------------------------------------------------------------------- */
+  /* TYPE — Family stacks                                                 */
+  /* ------------------------------------------------------------------- */
+  /* Aeonik is the real brand face (trial license in /fonts). Pretendard
+     handles Hangul until licensed Aeonik Hangul is supplied. */
+  --font-body:   "Aeonik", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-body);   /* same family — Aeonik handles both */
+  --font-mono:   "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* ------------------------------------------------------------------- */
+  /* TYPE — Three-tier numbered pairing                                   */
+  /* Tier 1: marketing hero / oversized layout                            */
+  /* Tier 2: page-level title block                                       */
+  /* Tier 3: inline / dense / utility                                     */
+  /* ------------------------------------------------------------------- */
+
+  /* --- Tier 1 ---------------------------------------------------------- */
+  --t1-title-size:        clamp(72px, 9vw, 160px);
+  --t1-title-weight:      700;
+  --t1-title-lh:          0.92;
+  --t1-title-tracking:    -0.03em;
+
+  --t1-subheading-size:   24px;
+  --t1-subheading-weight: 600;
+  --t1-subheading-lh:     1.2;
+  --t1-subheading-tracking: 0.02em;
+
+  --t1-heading-size:      clamp(40px, 4.4vw, 64px);
+  --t1-heading-weight:    600;
+  --t1-heading-lh:        1.05;
+  --t1-heading-tracking:  -0.015em;
+
+  --t1-paragraph-size:    22px;
+  --t1-paragraph-weight:  400;
+  --t1-paragraph-lh:      1.45;
+  --t1-paragraph-tracking: 0;
+
+  /* --- Tier 2 ---------------------------------------------------------- */
+  --t2-title-size:        clamp(48px, 5.5vw, 88px);
+  --t2-title-weight:      700;
+  --t2-title-lh:          0.95;
+  --t2-title-tracking:    -0.025em;
+
+  --t2-subheading-size:   18px;
+  --t2-subheading-weight: 600;
+  --t2-subheading-lh:     1.3;
+  --t2-subheading-tracking: 0.04em;
+
+  --t2-heading-size:      clamp(28px, 2.8vw, 40px);
+  --t2-heading-weight:    600;
+  --t2-heading-lh:        1.15;
+  --t2-heading-tracking:  -0.01em;
+
+  --t2-paragraph-size:    18px;
+  --t2-paragraph-weight:  400;
+  --t2-paragraph-lh:      1.5;
+  --t2-paragraph-tracking: 0;
+
+  /* --- Tier 3 ---------------------------------------------------------- */
+  --t3-title-size:        32px;
+  --t3-title-weight:      700;
+  --t3-title-lh:          1.05;
+  --t3-title-tracking:    -0.015em;
+
+  --t3-subheading-size:   13px;
+  --t3-subheading-weight: 600;
+  --t3-subheading-lh:     1.35;
+  --t3-subheading-tracking: 0.08em;
+
+  --t3-heading-size:      20px;
+  --t3-heading-weight:    600;
+  --t3-heading-lh:        1.25;
+  --t3-heading-tracking:  -0.005em;
+
+  --t3-paragraph-size:    14px;
+  --t3-paragraph-weight:  400;
+  --t3-paragraph-lh:      1.55;
+  --t3-paragraph-tracking: 0.005em;
+
+  /* ------------------------------------------------------------------- */
+  /* GRID — the 12-unit pixel grid is the spine of the whole identity     */
+  /* ------------------------------------------------------------------- */
+  --grid-unit:    8px;                       /* one pixel of the WKS grid */
+  --grid-cell:    calc(var(--grid-unit) * 4);  /* 32px scaffolding cell */
+  --grid-icon:    calc(var(--grid-unit) * 12); /* 96px — one 12×12 icon */
+
+  /* ------------------------------------------------------------------- */
+  /* SPACING — all multiples of the grid                                  */
+  /* ------------------------------------------------------------------- */
+  --s-1:  4px;
+  --s-2:  8px;     /* = 1 grid-unit */
+  --s-3:  12px;
+  --s-4:  16px;    /* = 2 grid-units */
+  --s-6:  24px;
+  --s-8:  32px;    /* = 1 grid-cell */
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-24: 96px;    /* = 1 grid-icon */
+  --s-32: 128px;
+  --s-48: 192px;
+
+  /* ------------------------------------------------------------------- */
+  /* RADIUS — none. WKS is built on a pixel grid.                          */
+  /* ------------------------------------------------------------------- */
+  --radius-0: 0px;
+  --radius-1: 0px;   /* preserved for API symmetry — but always 0 */
+  --radius-pill: 999px;   /* only for the rare pill CTA */
+
+  /* ------------------------------------------------------------------- */
+  /* SHADOW — basically unused; the identity prefers flat + bold          */
+  /* ------------------------------------------------------------------- */
+  --shadow-1: 0 0 0 1px var(--wks-black);   /* "shadow" is a hard offset */
+  --shadow-hard: 6px 6px 0 0 var(--wks-black);  /* dimensional/print feel */
+
+  /* ------------------------------------------------------------------- */
+  /* MOTION                                                                */
+  /* Symbols pulse, scale, and shift color — looping motion is core.       */
+  /* ------------------------------------------------------------------- */
+  --ease-out:   cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in:    cubic-bezier(0.6, 0.0, 0.9, 0.3);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast:   120ms;
+  --dur-base:   220ms;
+  --dur-slow:   480ms;
+
+  /* ------------------------------------------------------------------- */
+  /* LAYOUT                                                                */
+  /* ------------------------------------------------------------------- */
+  --max-content: 1440px;
+  --gutter:      clamp(20px, 4vw, 48px);
+}
+
+/* ============================================================================
+   SEMANTIC TYPE — drop-in classes for the numbered pairing system
+
+   Use them like the PDF describes: pick a tier, use its full set together.
+
+     <h1 class="wks-t1-title">We Are The Worst</h1>
+     <p  class="wks-t1-subheading">Capabilities</p>
+     <h2 class="wks-t1-heading">Conversations are momentary.</h2>
+     <p  class="wks-t1-paragraph">…</p>
+   ============================================================================ */
+
+.wks-t1-title { font-family: var(--font-body); font-size: var(--t1-title-size); font-weight: var(--t1-title-weight); line-height: var(--t1-title-lh); letter-spacing: var(--t1-title-tracking); text-wrap: balance; }
+.wks-t1-subheading { font-family: var(--font-body); font-size: var(--t1-subheading-size); font-weight: var(--t1-subheading-weight); line-height: var(--t1-subheading-lh); letter-spacing: var(--t1-subheading-tracking); text-transform: uppercase; }
+.wks-t1-heading { font-family: var(--font-body); font-size: var(--t1-heading-size); font-weight: var(--t1-heading-weight); line-height: var(--t1-heading-lh); letter-spacing: var(--t1-heading-tracking); text-wrap: balance; }
+.wks-t1-paragraph { font-family: var(--font-body); font-size: var(--t1-paragraph-size); font-weight: var(--t1-paragraph-weight); line-height: var(--t1-paragraph-lh); text-wrap: pretty; }
+
+.wks-t2-title { font-family: var(--font-body); font-size: var(--t2-title-size); font-weight: var(--t2-title-weight); line-height: var(--t2-title-lh); letter-spacing: var(--t2-title-tracking); text-wrap: balance; }
+.wks-t2-subheading { font-family: var(--font-body); font-size: var(--t2-subheading-size); font-weight: var(--t2-subheading-weight); line-height: var(--t2-subheading-lh); letter-spacing: var(--t2-subheading-tracking); text-transform: uppercase; }
+.wks-t2-heading { font-family: var(--font-body); font-size: var(--t2-heading-size); font-weight: var(--t2-heading-weight); line-height: var(--t2-heading-lh); letter-spacing: var(--t2-heading-tracking); text-wrap: balance; }
+.wks-t2-paragraph { font-family: var(--font-body); font-size: var(--t2-paragraph-size); font-weight: var(--t2-paragraph-weight); line-height: var(--t2-paragraph-lh); text-wrap: pretty; }
+
+.wks-t3-title { font-family: var(--font-body); font-size: var(--t3-title-size); font-weight: var(--t3-title-weight); line-height: var(--t3-title-lh); letter-spacing: var(--t3-title-tracking); }
+.wks-t3-subheading { font-family: var(--font-body); font-size: var(--t3-subheading-size); font-weight: var(--t3-subheading-weight); line-height: var(--t3-subheading-lh); letter-spacing: var(--t3-subheading-tracking); text-transform: uppercase; }
+.wks-t3-heading { font-family: var(--font-body); font-size: var(--t3-heading-size); font-weight: var(--t3-heading-weight); line-height: var(--t3-heading-lh); letter-spacing: var(--t3-heading-tracking); }
+.wks-t3-paragraph { font-family: var(--font-body); font-size: var(--t3-paragraph-size); font-weight: var(--t3-paragraph-weight); line-height: var(--t3-paragraph-lh); letter-spacing: var(--t3-paragraph-tracking); }
+
+/* Link — minimal, underline-only, picks up teal accent on hover */
+a.wks {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+a.wks:hover { color: var(--wks-teal); }
+
+/* Code */
+code.wks, pre.wks {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: var(--bg-2);
+  padding: 0.1em 0.4em;
+}

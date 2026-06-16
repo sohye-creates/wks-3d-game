@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>WKS · The Vault</title>
+<link rel="stylesheet" href="system/colors_and_type.css" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; min-height: 100%; background: var(--wks-black); color: var(--wks-white); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+  body { overflow-x: hidden; }
+  .ml { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; }
+
+  /* full-bleed stage */
+  .stage { position: relative; min-height: 100vh; display: flex; flex-direction: column; }
+  /* ambient brand glow */
+  .stage::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 18% 12%, rgba(67,44,194,0.30), transparent 70%),
+      radial-gradient(50% 45% at 86% 22%, rgba(231,27,30,0.18), transparent 70%),
+      radial-gradient(60% 60% at 82% 92%, rgba(0,242,255,0.16), transparent 72%),
+      radial-gradient(50% 45% at 14% 88%, rgba(209,250,23,0.12), transparent 72%);
+  }
+  .stage > * { position: relative; z-index: 1; }
+
+  /* top rail */
+  .rail { display: flex; justify-content: space-between; align-items: center; padding: 22px 30px; }
+  .rail .left { display: flex; align-items: center; gap: 12px; }
+  .rail .rmark { width: 22px; height: 22px; display: block; } .rail .rmark img { width: 100%; height: 100%; filter: invert(1); }
+  .rail .sep { color: var(--wks-gray-1); } .rail .dim { color: var(--wks-gray-2); }
+
+  /* hero */
+  .hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px 24px 60px; }
+  .glyphs { display: flex; gap: clamp(14px, 3vw, 34px); margin-bottom: clamp(28px, 5vh, 54px); }
+  .glyph { display: grid; gap: 2px; }
+  .glyph .px { width: clamp(7px, 1.5vw, 13px); height: clamp(7px, 1.5vw, 13px); border-radius: 1px; }
+  .glyph .px.off { background: transparent; }
+  .glyph.w .px.on { background: var(--wks-violet); box-shadow: 0 0 12px rgba(67,44,194,0.55); }
+  .glyph.k .px.on { background: var(--wks-yellow); box-shadow: 0 0 12px rgba(209,250,23,0.45); }
+  .glyph.s .px.on { background: var(--wks-teal);   box-shadow: 0 0 12px rgba(0,242,255,0.5); }
+  .glyph .px.on { animation: flick 3s steps(2) infinite; }
+  .glyph.k .px.on { animation-delay: 0.4s; } .glyph.s .px.on { animation-delay: 0.8s; }
+  @keyframes flick { 0%, 92% { opacity: 1; } 94% { opacity: 0.55; } 96% { opacity: 1; } }
+
+  .kicker { color: var(--wks-teal); margin-bottom: 20px; }
+  h1 { font-family: var(--font-body); font-weight: 900; letter-spacing: -0.04em; line-height: 0.86; margin: 0; font-size: clamp(64px, 15vw, 200px); }
+  h1 .stroke { color: transparent; -webkit-text-stroke: 2px var(--wks-white); }
+  .tagline { margin: 26px auto 0; max-width: 46ch; font-size: clamp(16px, 2.1vw, 21px); line-height: 1.5; color: var(--wks-gray-3); text-wrap: balance; }
+  .tagline b { color: var(--wks-white); font-weight: 700; }
+
+  /* CTA cluster */
+  .cta { margin-top: clamp(34px, 6vh, 56px); display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .btn-primary { background: var(--wks-yellow); color: var(--wks-black); border: 0; padding: 20px 38px; font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; box-shadow: 6px 6px 0 0 rgba(255,255,255,0.14); transition: transform 120ms var(--ease-out), background 160ms; display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
+  .btn-primary:hover { background: var(--wks-white); }
+  .btn-primary:active { transform: translate(3px,3px); box-shadow: 3px 3px 0 0 rgba(255,255,255,0.14); }
+  .btn-ghost { background: transparent; color: var(--wks-white); border: 1px solid rgba(255,255,255,0.32); padding: 20px 30px; font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; transition: all 160ms var(--ease-out); text-decoration: none; display: inline-flex; align-items: center; }
+  .btn-ghost:hover { background: var(--wks-white); color: var(--wks-black); }
+  .meta { color: var(--wks-gray-2); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; }
+  .meta .dot { color: var(--wks-teal); }
+
+  /* room ladder */
+  .ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.1); max-width: 760px; width: 100%; margin: 0 auto; }
+  .rung { background: #0a0a0c; padding: 22px 18px; text-align: left; position: relative; text-decoration: none; color: inherit; transition: background 160ms; }
+  .rung:hover { background: #101015; }
+  .rung .n { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; color: var(--wks-gray-2); }
+  .rung .nm { font-weight: 700; font-size: 15px; margin-top: 8px; color: var(--wks-white); }
+  .rung .lt { position: absolute; top: 18px; right: 16px; font-weight: 900; font-size: 22px; }
+  .rung.r1 .lt { color: var(--wks-violet); } .rung.r2 .lt { color: var(--wks-yellow); } .rung.r3 .lt { color: var(--wks-teal); } .rung.r4 .lt { color: var(--wks-white); }
+  .rung .st { margin-top: 12px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--wks-gray-1); }
+  .rung.done .st { color: var(--wks-teal); } .rung.done .st::before { content: "✓ "; }
+  .section-label { text-align: center; color: var(--wks-gray-2); margin: 64px 0 22px; }
+
+  /* footer */
+  footer { padding: 30px; text-align: center; color: var(--wks-gray-1); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; border-top: 1px solid rgba(255,255,255,0.07); margin-top: 40px; }
+  footer b { color: var(--wks-gray-2); font-weight: 500; }
+
+  @media (max-width: 560px) { .ladder { grid-template-columns: repeat(2, 1fr); } }
+
+  /* identity / nickname */
+  .ident { margin: 0 auto clamp(22px, 4vh, 34px); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .ident .lab { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wks-gray-2); }
+  .ident .field { display: flex; align-items: center; gap: 0; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.03); }
+  .ident input { background: transparent; border: 0; color: var(--wks-white); font-family: var(--font-body); font-weight: 700; font-size: 18px; letter-spacing: 0.04em; text-align: center; padding: 14px 18px; width: clamp(180px, 40vw, 240px); text-transform: uppercase; outline: none; }
+  .ident input::placeholder { color: var(--wks-gray-1); text-transform: none; font-weight: 500; letter-spacing: 0.02em; }
+  .ident .field.nudge { animation: shake 0.4s; border-color: var(--wks-yellow); }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .ident .saved { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wks-teal); height: 12px; }
+
+  /* leaderboard */
+  .board-wrap { max-width: 620px; width: 100%; margin: 0 auto; }
+  .board { width: 100%; border-collapse: collapse; border: 1px solid rgba(255,255,255,0.1); background: #0a0a0c; }
+  .board th { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wks-gray-2); text-align: left; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); font-weight: 500; }
+  .board td { padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+  .board tr:last-child td { border-bottom: 0; }
+  .board .rk { font-family: var(--font-mono); color: var(--wks-gray-2); width: 48px; }
+  .board .nm2 { font-weight: 700; letter-spacing: 0.02em; }
+  .board .sc { text-align: right; font-family: var(--font-mono); font-weight: 700; color: var(--wks-yellow); font-variant-numeric: tabular-nums; }
+  .board .tm { text-align: right; font-family: var(--font-mono); color: var(--wks-gray-3); font-variant-numeric: tabular-nums; width: 84px; }
+  .board tr.me td { background: rgba(0,242,255,0.07); }
+  .board tr.me .nm2 { color: var(--wks-teal); }
+  .board .gold { color: var(--wks-yellow); } .board .silver { color: #cfd2d6; } .board .bronze { color: #d9a066; }
+  .board-empty { padding: 30px 16px; text-align: center; color: var(--wks-gray-2); font-size: 14px; font-family: var(--font-mono); letter-spacing: 0.06em; }
+  @media (max-width: 560px) { .board .tm { display: none; } .board th.tmh { display: none; } }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <div class="rail">
+    <div class="left"><span class="rmark"><img src="system/assets/wks-mark.svg" alt=""></span><span class="ml">WKS</span><span class="sep">/</span><span class="ml dim">The Vault</span></div>
+    <div class="ml dim">An escape room in four acts</div>
+  </div>
+
+  <div class="hero">
+    <div class="glyphs" id="glyphs"></div>
+    <div class="kicker ml">Worst Kept Secret presents</div>
+    <h1>THE <span class="stroke">VAULT</span></h1>
+    <p class="tagline">You're a <b>best-kept secret</b>. That's the worst thing a brand can be. Three rooms, three letters — find your way out and stop hiding.</p>
+
+    <div class="ident" id="ident">
+      <span class="lab">Your alias on the way out</span>
+      <div class="field" id="nick-field"><input id="nick" maxlength="12" placeholder="enter a nickname" autocomplete="off" spellcheck="false" /></div>
+      <span class="saved" id="nick-saved"></span>
+    </div>
+
+    <div class="cta">
+      <div class="cta-row" id="cta-row">
+        <a class="btn-primary" id="begin" href="room-1.html"><span id="begin-label">Enter the vault</span><span aria-hidden="true">→</span></a>
+      </div>
+      <div class="meta" id="meta"><span class="dot">●</span> ~12 minutes · drag to look · WASD to walk</div>
+    </div>
+  </div>
+
+  <div class="section-label ml">Who got out fastest</div>
+  <div class="board-wrap" id="board-wrap"></div>
+
+  <div class="section-label ml">The four acts</div>
+  <div class="ladder">
+    <a class="rung r1" data-room="1" href="room-1.html"><span class="n">ROOM 01</span><span class="lt">W</span><div class="nm">The Waiting Room</div><div class="st" data-st>Start here</div></a>
+    <a class="rung r2" data-room="2" href="room-2.html"><span class="n">ROOM 02</span><span class="lt">K</span><div class="nm">The Back Room</div><div class="st" data-st>Locked</div></a>
+    <a class="rung r3" data-room="3" href="room-3.html"><span class="n">ROOM 03</span><span class="lt">S</span><div class="nm">The Pitch Room</div><div class="st" data-st>Locked</div></a>
+    <a class="rung r4" data-room="4" href="reveal.html"><span class="n">FINALE</span><span class="lt">✦</span><div class="nm">The Reveal</div><div class="st" data-st>Locked</div></a>
+  </div>
+
+  <footer>White64 &nbsp;is now&nbsp; <b>Worst Kept Secret</b> &nbsp;·&nbsp; The Vault &nbsp;·&nbsp; Direction 1.0</footer>
+</div>
+
+<script src="system/config.js"></script>
+<script src="system/leaderboard.js"></script>
+<script>
+  // build the three pixel glyphs (same bitmaps as the in-game ending)
+  const BITS = {
+    w: ["10001","10001","10001","10101","10101","11011","10001"],
+    k: ["10001","10010","10100","11000","10100","10010","10001"],
+    s: ["01111","10000","10000","01110","00001","00001","11110"],
+  };
+  const wrap = document.getElementById('glyphs');
+  for (const ch of ['w','k','s']) {
+    const g = document.createElement('div'); g.className = 'glyph ' + ch;
+    g.style.gridTemplateColumns = 'repeat(5, 1fr)';
+    BITS[ch].forEach(row => { for (const c of row) { const px = document.createElement('span'); px.className = 'px ' + (c === '1' ? 'on' : 'off'); g.appendChild(px); } });
+    wrap.appendChild(g);
+  }
+
+  /* ---- nickname ---- */
+  const nick = document.getElementById('nick');
+  const nickField = document.getElementById('nick-field');
+  const nickSaved = document.getElementById('nick-saved');
+  nick.value = WKSBoard.getPlayer();
+  function saveNick() {
+    const n = WKSBoard.setPlayer(nick.value);
+    nick.value = n;
+    nickSaved.textContent = n ? '✓ saved' : '';
+    return n;
+  }
+  nick.addEventListener('input', () => { nickSaved.textContent = ''; });
+  nick.addEventListener('blur', saveNick);
+  nick.addEventListener('keydown', e => { if (e.key === 'Enter') { saveNick(); nick.blur(); } });
+
+  /* ---- progress ---- */
+  let done = WKSBoard.getDone();
+  const rungs = [...document.querySelectorAll('.rung')];
+  rungs.forEach(r => {
+    const n = parseInt(r.dataset.room, 10);
+    const st = r.querySelector('[data-st]');
+    if (n <= done) { r.classList.add('done'); st.textContent = 'Cleared'; }
+    else if (n === done + 1) { st.textContent = n === 1 ? 'Start here' : 'Next'; }
+    else { st.textContent = 'Locked'; }
+  });
+
+  /* ---- begin / resume / restart ---- */
+  const beginBtn = document.getElementById('begin');
+  // require a nickname before entering a FRESH run
+  beginBtn.addEventListener('click', (e) => {
+    const fresh = beginBtn.dataset.fresh !== 'no';
+    if (fresh) {
+      const n = saveNick();
+      if (!n) { e.preventDefault(); nickField.classList.remove('nudge'); void nickField.offsetWidth; nickField.classList.add('nudge'); nick.focus(); return; }
+      WKSBoard.startRun();   // reset time + hints + progress for a clean run
+    }
+  });
+
+  if (done >= 1 && done < 4) {
+    const next = done + 1;
+    const hrefs = { 2: 'room-2.html', 3: 'room-3.html', 4: 'reveal.html' };
+    const names = { 2: 'Room 02', 3: 'Room 03', 4: 'The Reveal' };
+    document.getElementById('begin-label').textContent = 'Resume · ' + names[next];
+    beginBtn.href = hrefs[next];
+    beginBtn.dataset.fresh = 'no';     // resume — don't reset
+    const restart = document.createElement('a');
+    restart.className = 'btn-ghost'; restart.href = 'room-1.html'; restart.textContent = 'Restart';
+    restart.addEventListener('click', () => { if (!WKSBoard.getPlayer()) saveNick(); WKSBoard.startRun(); });
+    document.getElementById('cta-row').appendChild(restart);
+  } else if (done >= 4) {
+    document.getElementById('begin-label').textContent = 'Play again';
+    beginBtn.href = 'room-1.html';
+    // play again is a fresh run — default handler resets
+    const rev = document.createElement('a');
+    rev.className = 'btn-ghost'; rev.href = 'reveal.html'; rev.textContent = 'Rewatch the reveal';
+    rev.dataset.fresh = 'no';
+    document.getElementById('cta-row').appendChild(rev);
+  }
+
+  /* ---- leaderboard ---- */
+  (async function renderBoard() {
+    const host = document.getElementById('board-wrap');
+    const rows = await WKSBoard.top(10);
+    const myUid = WKSBoard.getUid();
+    if (!rows.length) {
+      host.innerHTML = '<div class="board" style="display:block"><div class="board-empty">No one has made it out yet. Be the first.</div></div>';
+      return;
+    }
+    const medal = ['gold','silver','bronze'];
+    const body = rows.map((r, i) => {
+      const isMe = r.uid === myUid;
+      const rkClass = i < 3 ? ' ' + medal[i] : '';
+      return `<tr class="${isMe ? 'me' : ''}">
+        <td class="rk${rkClass}">${String(i+1).padStart(2,'0')}</td>
+        <td class="nm2">${escapeHtml(r.name)}</td>
+        <td class="tm">${WKSBoard.fmtTime(r.time)}</td>
+        <td class="sc">${r.score.toLocaleString()}</td>
+      </tr>`;
+    }).join('');
+    host.innerHTML = `<table class="board">
+      <thead><tr><th class="rk">#</th><th>Alias</th><th class="tm tmh" style="text-align:right">Time</th><th class="sc" style="text-align:right">Score</th></tr></thead>
+      <tbody>${body}</tbody></table>`;
+  })();
+
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+</script>
+</body>
+</html>
